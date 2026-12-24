@@ -1626,7 +1626,7 @@ body::after{
        { src: 'images/photo-5.jpg', word: 'Навсегда.', serif: false }
 
       ],
-    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycby4rK3VBZivcMqzngt12o1yjD7aihd2CQ1NtMcQmP4xNfw_w0OIK-rupvKg1gF4DoDdFA/exec',
+    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbzMYN-vklczj4j2Hkp61FVOGKOnSox017cHEIz10B2QAGGLVZM7UxJq6JT6MfnUl6UmXQ/exec',
     wishlistUrl: 'https://followish.io/mywishlist/4zhbmodaoshvcg',
     widePhoto: 'images/couple.jpg'
   };
@@ -2387,17 +2387,19 @@ body::after{
 
 fetch(CONFIG.rsvpEndpoint, {
   method: 'POST',
-  mode: 'no-cors',
   headers: { 'Content-Type': 'text/plain;charset=utf-8' },
   body: JSON.stringify(data)
 })
+.then(function (res) {
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+})
 .then(function () {
-  showSuccess(data, false); // запрос отправлен, показываем успех
+  showSuccess(data, false);
 })
 .catch(function () {
   showError('Не удалось отправить ответ. Проверьте интернет и попробуйте снова.');
 });
-    });
 
     if (againBtn) {
       againBtn.addEventListener('click', function () {
