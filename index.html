@@ -2387,7 +2387,7 @@ body::after{
 
       fetch(CONFIG.rsvpEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        headers: { 'Content-Type': 'text/plain', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       })
         .then(function (res) {
