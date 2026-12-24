@@ -1625,7 +1625,7 @@ body::after{
       { src: 'images/photo-1.jpg', word: 'По-настоящему.', serif: false },
       { src: 'images/photo-5.jpg', word: 'Навсегда.', serif: false }
     ],
-    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwTOwOdsCTP7L9BZg26KEJQlRKrUmpTzBycDG_8FVagTMoEdl7CnFzufnwesHpc2T9EZw/exec',
+    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwEmVRQRwmTxSnaFVdBRCAvWXz4m18Cn3Qa5_3nkyodKRef-MrqIcREho_QkGZXa-zvkg/exec',
     wishlistUrl: 'https://followish.io/mywishlist/4zhbmodaoshvcg',
     widePhoto: 'images/couple.jpg'
   };
@@ -2381,6 +2381,7 @@ body::after{
 
       fetch(CONFIG.rsvpEndpoint, {
         method: 'POST',
+        redirect: 'follow',
         body: JSON.stringify(data)
       })
       .then(function () {
