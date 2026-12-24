@@ -1411,8 +1411,8 @@ body::after{
 
         <!-- 01 -->
         <div class="accordion-item">
-  <h3 style="margin:0">
-    <button class="accordion-trigger" type="button" id="accBtn1" aria-expanded="false" aria-controls="accPanel1">
+          <h3 style="margin:0">
+            <button class="accordion-trigger" type="button" id="accBtn1" aria-expanded="false" aria-controls="accPanel1">
               <span class="accordion-num">01</span>
               <span class="accordion-title">Про чувства</span>
               <span class="accordion-icon" aria-hidden="true"></span>
@@ -1457,7 +1457,7 @@ body::after{
           <div class="accordion-panel" id="accPanel3" role="region" aria-labelledby="accBtn3" inert>
             <div class="accordion-panel__inner">
               <div class="accordion-body" contenteditable="true" spellcheck="false">
-                <p>Ждём вас чуть заранее: хочется успеть обнять каждого, кто разделит с нами этот день 
+                <p>Ждём вас чуть заранее: хочется успеть обнять каждого, кто разделит с нами этот день</p>
               </div>
             </div>
           </div>
@@ -1470,8 +1470,7 @@ body::after{
         <a class="wishlist-btn" id="wishlistLink" href="#wishlist" target="_blank" rel="noopener noreferrer">
           Список подарков
         </a>
-        <p class="wishlist-note" id="wishlistNote" hidden>
-                  </p>P.S. Если вдруг вы не смогли выбрать - мы так же будем рады не большому вложению в наш семейный бюджет ❤</p>
+        <p class="wishlist-note" id="wishlistNote" hidden>P.S. Если вдруг вы не смогли выбрать — мы так же будем рады небольшому вложению в наш семейный бюджет ❤</p>
       </div>
     </div>
   </section>
@@ -1491,7 +1490,7 @@ body::after{
         <span class="serif-part">с нами?</span>
       </h2>
       <p class="rsvp-deadline reveal" data-delay="1">
-        Просим ответить до 24.06.2027 <strong></strong>
+        Просим ответить до 24.06.2027
       </p>
 
       <form class="rsvp-form reveal" data-delay="1" id="rsvpForm" novalidate>
@@ -1525,7 +1524,7 @@ body::after{
                     placeholder="Аллергии, ограничения и пожелания"></textarea>
         </div>
 
-               <fieldset class="field">
+        <fieldset class="field">
           <legend class="field-legend">Предпочтения по алкоголю</legend>
           <div class="radio-row">
             <label class="radio-pill">
@@ -1540,13 +1539,14 @@ body::after{
             </label>
           </div>
           <div class="field" style="margin-top:12px">
-            <label class="field-label" for="rsvpAlcoholNote">Уточнение </label>
+            <label class="field-label" for="rsvpAlcoholNote">Уточнение</label>
             <input class="text-input" id="rsvpAlcoholNote" name="alcoholNote" type="text"
                    placeholder="Например: любимый напиток">
           </div>
         </fieldset>
+
         <div class="field">
-          <label class="field-label" for="rsvpComment">Комментарий </label>
+          <label class="field-label" for="rsvpComment">Комментарий</label>
           <textarea class="text-area" id="rsvpComment" name="comment"
                     placeholder="Пожелания или вопросы"></textarea>
         </div>
@@ -1620,13 +1620,12 @@ body::after{
   const CONFIG = {
     couplePhoto: 'images/title.jpg',
     gallery: [
-       { src: 'images/photo-2.jpg', word: 'Вместе.', serif: false },
-       { src: 'images/photo-4.jpg', word: 'Счастливы.', serif: false },
-       { src: 'images/photo-1.jpg', word: 'По-настоящему.', serif: false },
-       { src: 'images/photo-5.jpg', word: 'Навсегда.', serif: false }
-
-      ],
-    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbypEgXkuby_cqBZd6y_uqr9LpobSQTvtm5QPTLhgbqAZXM00s6UpgFQL9BIOkmwv07RnQ/exec',
+      { src: 'images/photo-2.jpg', word: 'Вместе.', serif: false },
+      { src: 'images/photo-4.jpg', word: 'Счастливы.', serif: false },
+      { src: 'images/photo-1.jpg', word: 'По-настоящему.', serif: false },
+      { src: 'images/photo-5.jpg', word: 'Навсегда.', serif: false }
+    ],
+    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwTOwOdsCTP7L9BZg26KEJQlRKrUmpTzBycDG_8FVagTMoEdl7CnFzufnwesHpc2T9EZw/exec',
     wishlistUrl: 'https://followish.io/mywishlist/4zhbmodaoshvcg',
     widePhoto: 'images/couple.jpg'
   };
@@ -1678,11 +1677,6 @@ body::after{
       window.setTimeout(function () {
         splash.hidden = true;
       }, 900);
-      //const heroTitle = document.getElementById('heroTitle');
-      //if (heroTitle) {
-       // heroTitle.setAttribute('tabindex', '-1');
-       // heroTitle.focus({ preventScroll: true });
-      //}
     }
 
     function completeAndOpen() {
@@ -2387,12 +2381,7 @@ body::after{
 
       fetch(CONFIG.rsvpEndpoint, {
         method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data)
-      })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
       })
       .then(function () {
         showSuccess(data, false);
@@ -2404,7 +2393,7 @@ body::after{
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
       });
-    }); // закрываем submit-обработчик
+    });
 
     if (againBtn) {
       againBtn.addEventListener('click', function () {
