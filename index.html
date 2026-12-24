@@ -1554,19 +1554,26 @@ body::after{
         <div>
           <button class="pill-btn" type="submit" id="rsvpSubmit">Отправить ответ</button>
         </div>
-
-        <p class="form-note" id="formNote" hidden>
-          <strong>Подключение формы:</strong> укажите URL сервиса приёма форм в переменной
-          <code>CONFIG.rsvpEndpoint</code> в начале скрипта. Пока адрес не указан, ответы не отправляются на сервер.
-        </p>
       </form>
+
+      <!-- Скрытая системная форма Google Forms (отправка в iframe) -->
+      <form id="gfHiddenForm"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSdhATe43WhGufoZroUMYFTWlWzwvTX7ptt6M_v0a0x6uA2wAQ/formResponse"
+            method="POST"
+            target="gfIframe"
+            style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+        <input type="text" name="entry.1193356557" id="gfName">
+        <input type="text" name="entry.1115369916" id="gfAttendance">
+        <input type="text" name="entry.1044385863" id="gfFood">
+        <input type="text" name="entry.1450219629" id="gfAlcohol">
+        <input type="text" name="entry.743296892" id="gfAlcoholNote">
+        <input type="text" name="entry.1231676098" id="gfComment">
+      </form>
+      <iframe name="gfIframe" id="gfIframe" title="Google Forms" style="position:absolute;left:-9999px;width:1px;height:1px;border:0;"></iframe>
 
       <div class="rsvp-success" id="rsvpSuccess" hidden tabindex="-1" role="status" aria-live="polite">
         <h3 class="rsvp-success__title" id="successTitle">Спасибо!</h3>
         <p class="rsvp-success__text" id="successText"></p>
-        <p class="rsvp-success__warn" id="successWarn" hidden>
-          Форма ещё не подключена к сервису приёма ответов, поэтому ваш ответ не был отправлен.
-        </p>
         <button class="pill-btn" type="button" id="rsvpAgain">Заполнить ещё раз</button>
       </div>
     </div>
@@ -1625,7 +1632,6 @@ body::after{
       { src: 'images/photo-1.jpg', word: 'По-настоящему.', serif: false },
       { src: 'images/photo-5.jpg', word: 'Навсегда.', serif: false }
     ],
-    rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwEmVRQRwmTxSnaFVdBRCAvWXz4m18Cn3Qa5_3nkyodKRef-MrqIcREho_QkGZXa-zvkg/exec',
     wishlistUrl: 'https://followish.io/mywishlist/4zhbmodaoshvcg',
     widePhoto: 'images/couple.jpg'
   };
@@ -2262,7 +2268,7 @@ body::after{
   })();
 
   /* =========================================================
-     ФОРМА ПОДТВЕРЖДЕНИЯ (RSVP)
+     ФОРМА ПОДТВЕРЖДЕНИЯ (RSVP) -> GOOGLE FORMS
      ========================================================= */
   (function initRsvp() {
     const form = document.getElementById('rsvpForm');
@@ -2276,11 +2282,16 @@ body::after{
     const successBox = document.getElementById('rsvpSuccess');
     const successTitle = document.getElementById('successTitle');
     const successText = document.getElementById('successText');
-    const successWarn = document.getElementById('successWarn');
     const againBtn = document.getElementById('rsvpAgain');
-    const formNote = document.getElementById('formNote');
 
-    if (formNote && !CONFIG.rsvpEndpoint) formNote.hidden = false;
+    // Скрытая форма Google
+    const gfForm = document.getElementById('gfHiddenForm');
+    const gfName = document.getElementById('gfName');
+    const gfAttendance = document.getElementById('gfAttendance');
+    const gfFood = document.getElementById('gfFood');
+    const gfAlcohol = document.getElementById('gfAlcohol');
+    const gfAlcoholNote = document.getElementById('gfAlcoholNote');
+    const gfComment = document.getElementById('gfComment');
 
     function clearNameError() {
       nameError.hidden = true;
@@ -2330,7 +2341,7 @@ body::after{
       };
     }
 
-    function showSuccess(data, notSent) {
+    function showSuccess(data) {
       form.hidden = true;
       successBox.hidden = false;
 
@@ -2341,59 +2352,33 @@ body::after{
         successTitle.textContent = 'Спасибо, что сообщили';
         successText.textContent = 'Нам будет вас не хватать в этот день. Спасибо, что нашли время ответить.';
       }
-      successWarn.hidden = !notSent;
       successBox.focus({ preventScroll: true });
       successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function showError(message) {
-      let box = document.getElementById('rsvpSendError');
-      if (!box) {
-        box = document.createElement('p');
-        box.id = 'rsvpSendError';
-        box.className = 'error-msg';
-        box.setAttribute('role', 'alert');
-        form.appendChild(box);
-      }
-      box.textContent = message;
-    }
-
-    function clearError() {
-      const box = document.getElementById('rsvpSendError');
-      if (box) box.remove();
-    }
-
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      clearError();
       if (!validate()) return;
 
       const data = collectData();
 
-      if (!CONFIG.rsvpEndpoint) {
-        showSuccess(data, true);
-        return;
-      }
+      // Заполняем скрытую форму Google
+      gfName.value = data.name;
+      gfAttendance.value = data.attendance;
+      gfFood.value = data.food;
+      gfAlcohol.value = data.alcohol;
+      gfAlcoholNote.value = data.alcoholNote;
+      gfComment.value = data.comment;
 
+      // Отправляем
+      gfForm.submit();
+
+      // Показываем успех (небольшая задержка, чтобы форма успела улететь)
       submitBtn.disabled = true;
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Отправляем…';
-
-      fetch(CONFIG.rsvpEndpoint, {
-        method: 'POST',
-        redirect: 'follow',
-        body: JSON.stringify(data)
-      })
-      .then(function () {
-        showSuccess(data, false);
-      })
-      .catch(function () {
-        showError('Не удалось отправить ответ. Проверьте интернет и попробуйте снова.');
-      })
-      .finally(function () {
+      window.setTimeout(function () {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-      });
+        showSuccess(data);
+      }, 300);
     });
 
     if (againBtn) {
@@ -2401,7 +2386,6 @@ body::after{
         form.reset();
         clearNameError();
         clearAttendanceError();
-        clearError();
         successBox.hidden = true;
         form.hidden = false;
         nameInput.focus();
