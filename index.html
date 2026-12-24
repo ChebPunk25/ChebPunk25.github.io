@@ -2385,11 +2385,11 @@ body::after{
       const originalText = submitBtn.textContent;
       submitBtn.textContent = 'Отправляем…';
 
-      fetch(CONFIG.rsvpEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      })
+fetch(CONFIG.rsvpEndpoint, {
+  method: 'POST',
+  body: JSON.stringify(data)
+  // headers НЕ указываем вообще — браузер сам поставит text/plain
+})
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           showSuccess(data, false);
