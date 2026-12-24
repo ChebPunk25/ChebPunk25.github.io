@@ -2385,21 +2385,26 @@ body::after{
       const originalText = submitBtn.textContent;
       submitBtn.textContent = 'Отправляем…';
 
-fetch(CONFIG.rsvpEndpoint, {
-  method: 'POST',
-  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-  body: JSON.stringify(data)
-})
-.then(function (res) {
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
-})
-.then(function () {
-  showSuccess(data, false);
-})
-.catch(function () {
-  showError('Не удалось отправить ответ. Проверьте интернет и попробуйте снова.');
-});
+      fetch(CONFIG.rsvpEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        showSuccess(data, false);
+      })
+      .catch(function () {
+        showError('Не удалось отправить ответ. Проверьте интернет и попробуйте снова.');
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      });
+    }); // закрываем submit-обработчик
 
     if (againBtn) {
       againBtn.addEventListener('click', function () {
